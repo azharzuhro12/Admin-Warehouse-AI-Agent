@@ -266,7 +266,9 @@
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
         "text": "=Pencatatan berhasil dilakukan dengan data sebagai berikut :\n\n*Tanggal transaksi* : {{ $json.date }}\n*Tipe transaksi* : {{ $json.type }}\n*Nama item* : {{ $json.name }}\n*Quantity* : {{ $json.quantity }} {{ $json.unit }}\n*Pihak yang bersangkutan* : {{ $json.person }}\n\nTerimakasih dan semangat bekerja!\n- Rul Corp\n",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -287,8 +289,10 @@
     {
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
-        "text": "=Maaf. penambahan data gagal dilakukan karena format pesan tidak sesuai, harap gunakan format pesan yang sesuai seperti di bawah ini :\n{tipe transaksi (barang masuk/barang keluar)} {nama barang} dengan jumlah {jumlah barang} {satuan} pada {tanggal bulan tahun transaksi} {person (diterima/disetujui oleh)}\n",
-        "additionalFields": {}
+        "text": "=Maaf, pencatatan gagal karena data belum lengkap atau format belum sesuai.\n\nSilakan kirim pesan dengan format seperti contoh berikut:\n• Barang masuk: barang masuk engine produksi dengan jumlah 5 buah diterima oleh Pak Maman pada 3 Desember 2026\n• Barang keluar: barang keluar oli mesin dengan jumlah 2 liter disetujui oleh Bu Dewi pada 3 Desember 2026\n• Cek laporan: Laporan barang masuk dan keluar bulan ini",
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -424,7 +428,9 @@
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
         "text": "={{ $json.reportText }}",
-        "additionalFields": {}
+        "additionalFields": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -476,7 +482,8 @@
         "binaryData": true,
         "additionalFields": {
           "caption": "={{ \"Berikut adalah laporan transaksi gudang Anda dalam format CSV untuk periode \" + $('Prepare Filter').first().json.filterStartDate + \" hingga \" + $('Prepare Filter').first().json.filterEndDate + \".\" }}",
-          "fileName": "={{ \"laporan Gudang \" + $('Prepare Filter').first().json.filterStartDate + \" sampai \" + $('Prepare Filter').first().json.filterEndDate + \".csv\" }}"
+          "fileName": "={{ \"laporan Gudang \" + $('Prepare Filter').first().json.filterStartDate + \" sampai \" + $('Prepare Filter').first().json.filterEndDate + \".csv\" }}",
+          "appendAttribution": false
         }
       },
       "type": "n8n-nodes-base.telegram",
