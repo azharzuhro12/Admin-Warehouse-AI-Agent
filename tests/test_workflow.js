@@ -157,3 +157,4 @@ assert(text.includes('Jumlah total item keluar: 4 unit.'), 'Expected numeric out
 assert(text.includes('bertambah sejumlah 6 unit'), 'Expected net incoming = 6');
 
 console.log('PASS: All Admin Warehouse AI Agent tests passed.');
+

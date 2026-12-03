@@ -6,13 +6,15 @@ An end-to-end conversational **AI Automation Agent** built with **n8n**, **Googl
 
 ## Live Demo
 
-![Admin Warehouse AI Agent Demo](assets/demo_admin_warehouse.gif)
+![Admin Warehouse AI Agent Live Demo](assets/demo_admin_warehouse.gif)
 
-Full HD walkthrough video (1280x720 MP4): [`assets/demo_admin_warehouse.mp4`](assets/demo_admin_warehouse.mp4)
+Full HD walkthrough video (1280x674 MP4, typing segments accelerated): [`assets/demo_admin_warehouse.mp4`](assets/demo_admin_warehouse.mp4)
 
-| Natural Language Transaction Logging | Automated Report & CSV Export |
-| :---: | :---: |
-| ![Telegram Transaction Logging Demo](assets/demo_telegram_append.jpg) | ![Telegram Report and CSV Export Demo](assets/demo_telegram_report.jpg) |
+What the demo shows in real time:
+1. **Incoming Transaction Logging:** Natural Indonesian Telegram message parsed by Gemini 2.5 Flash and appended to Google Sheets.
+2. **Outgoing Transaction Logging:** Outgoing stock recorded with automatic type classification and confirmation reply.
+3. **Validation Guardrail:** Incomplete message (`barang masuk lakban bening`) rejected safely with human-readable format guidance, keeping Google Sheets clean.
+4. **Live Google Sheets Sync:** Both valid transactions immediately visible in `Sheet1` without invalid entries.
 
 ---
 
@@ -141,9 +143,7 @@ Admin-Warehouse-AI-Agent/
 │       └── ci.yml
 ├── assets/
 │   ├── demo_admin_warehouse.gif
-│   ├── demo_admin_warehouse.mp4
-│   ├── demo_telegram_append.jpg
-│   └── demo_telegram_report.jpg
+│   └── demo_admin_warehouse.mp4
 ├── docs/
 │   └── setup-ngrok-telegram.txt
 ├── samples/
@@ -167,3 +167,4 @@ Runtime files and secrets are excluded via `.gitignore` and must never be commit
 - `.env`, `config`, `database.sqlite`, `*-shm`, `*-wal`, `n8nEventLog*.log`, `storage/`
 
 For detailed ngrok + Telegram setup notes, see [`docs/setup-ngrok-telegram.txt`](docs/setup-ngrok-telegram.txt).
+

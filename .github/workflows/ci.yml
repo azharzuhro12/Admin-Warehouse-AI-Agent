@@ -20,3 +20,4 @@ jobs:
 
       - name: Run workflow unit & security tests
         run: node tests/test_workflow.js
+
